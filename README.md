@@ -1,4 +1,4 @@
-# Ficha do Baylor
+# Ficha de Personagem — Joana d’Arc
 
 Site estático (HTML puro). Para publicar no GitHub Pages:
 1. Crie um repositório no GitHub e envie `index.html` e a pasta `assets/` (Add file > Upload files).
