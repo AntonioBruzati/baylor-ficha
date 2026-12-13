@@ -87,6 +87,35 @@ ul.bl li::marker{color:#5a0e0e}
 .card{padding:0;overflow:hidden}
 .card .ph{height:250px;border-bottom:2px solid #2b190d}
 .card .in{padding:8px 12px 10px}
+/* inventário */
+.inv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.it{display:flex;flex-direction:column}
+.it .ph{height:150px;border-bottom:2px solid #2b190d}
+.it .in{padding:6px 10px 8px;flex:1}
+.it .top{display:flex;align-items:baseline;gap:6px}
+.it .top .ct{flex:1}
+.it .q{font-size:14px;color:#5a0e0e;white-space:nowrap}
+#invsec{display:flex;flex-direction:column;gap:16px}
+.ph.empty{background:rgba(43,25,13,.07)}
+.ph.empty img{display:none}
+.ph.empty::before{content:'Sem imagem';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#a8946c;font:15px 'IM Fell English SC',serif;background:repeating-linear-gradient(45deg,rgba(43,25,13,.08) 0 8px,transparent 8px 16px)}
+.editing .ph.empty::before{content:'＋ Adicionar imagem';color:#5a0e0e}
+.xp{position:absolute;top:6px;right:6px;z-index:2;width:34px;height:34px;border-radius:4px;border:1px solid #c9a24a;background:rgba(14,10,6,.75);color:#f1dfae;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.xp:hover{background:#3d0d0d}
+.ph.empty .xp{display:none}
+.rm{display:none;margin-top:6px;border:1px dashed #5a0e0e;background:none;color:#5a0e0e;border-radius:4px;padding:3px 8px;font:12px 'IM Fell English SC',serif;cursor:pointer}
+.editing .rm{display:inline-block}
+.newit{display:none;align-items:center;justify-content:center;min-height:240px;border:2px dashed #5a0e0e;border-radius:3px;background:rgba(248,236,206,.3);color:#5a0e0e;font:17px 'IM Fell English SC',serif;cursor:pointer}
+.editing .newit{display:flex}
+/* janela de imagem ampliada */
+#lb{position:fixed;inset:0;z-index:50;background:rgba(5,3,2,.95);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
+#lb.on{display:flex}
+#lb .box{max-width:min(920px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+#lb img{max-width:100%;max-height:calc(100vh - 170px);object-fit:contain;border:3px solid #8a6a2c;box-shadow:0 0 40px #000;background:#1a120a}
+#lb .cap{max-width:720px;text-align:center;color:#ecdcb6}
+#lb .cap b{display:block;font:400 26px UnifrakturMaguntia,serif;color:#f1dfae;margin-bottom:4px}
+#lb .cap span{font-size:16px;line-height:1.45}
+#lb .cl{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:6px;border:1px solid #8a6a2c;background:rgba(14,10,6,.85);color:#f1dfae;font-size:22px;cursor:pointer}
 
 .sep{display:flex;align-items:center;gap:12px;margin:2px 0 -4px}
 .sep::before,.sep::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#2b190d 15%,#2b190d 85%,transparent)}
@@ -269,12 +298,21 @@ ul.bl li::marker{color:#5a0e0e}
 <!-- imagens de equipamento, no mesmo esquema de antes -->
 <div class="sep"><div class="t" style="font-size:28px">Armas &amp; Equipamento</div></div>
 <div style="display:flex;gap:20px">
- <div class="bx card" style="flex:1"><div class="ph"><img src="assets/armadura.jpg?v=3" alt="Armadura de placas escura com detalhes vermelhos" style="object-position:50% 30%"></div>
+ <div class="bx card" style="flex:1"><div class="ph"><img src="assets/armadura.jpg?v=3" alt="Armadura de placas escura com detalhes vermelhos" style="object-position:50% 30%"><button class="xp" title="Ampliar imagem" aria-label="Ampliar imagem">⤢</button></div>
   <div class="in"><div class="ct">Armadura de Placas</div><div class="cd">Placas escuras com manoplas, sobre a capa vermelha.</div></div></div>
- <div class="bx card" style="flex:1"><div class="ph"><img src="assets/simbolo.jpg?v=3" alt="Cruz luminosa no peito da armadura" style="object-position:50% 45%"></div>
+ <div class="bx card" style="flex:1"><div class="ph"><img src="assets/simbolo.jpg?v=3" alt="Cruz luminosa no peito da armadura" style="object-position:50% 45%"><button class="xp" title="Ampliar imagem" aria-label="Ampliar imagem">⤢</button></div>
   <div class="in"><div class="ct">Símbolo Sagrado</div><div class="cd">Cruz que brilha no peito, foco da fé de Joana.</div></div></div>
- <div class="bx card" style="flex:1"><div class="ph"><img src="assets/capa.jpg?v=3" alt="Capa vermelha rasgada" style="object-position:50% 30%"></div>
+ <div class="bx card" style="flex:1"><div class="ph"><img src="assets/capa.jpg?v=3" alt="Capa vermelha rasgada" style="object-position:50% 30%"><button class="xp" title="Ampliar imagem" aria-label="Ampliar imagem">⤢</button></div>
   <div class="in"><div class="ct">Capa Real</div><div class="cd">Capa vermelha longa, de bordas rasgadas.</div></div></div>
+</div>
+
+<div id="invsec">
+<div class="sep"><div class="t" style="font-size:28px">Inventário</div></div>
+<div class="inv" id="inv">
+ <div class="bx card it"><div class="ph empty"><img src="" alt=""><button class="xp" title="Ampliar imagem" aria-label="Ampliar imagem">⤢</button></div>
+  <div class="in"><div class="top"><div class="ct">Espada Longa</div><div class="q v">×1</div></div><div class="cd">Espada de lâmina reta, usada com uma ou duas mãos.</div><button class="rm">✕ Remover</button></div></div>
+ <button class="newit" data-newit>＋ Novo item</button>
+</div>
 </div>
 
 <div style="display:flex;gap:20px;align-items:stretch">
@@ -288,6 +326,7 @@ ul.bl li::marker{color:#5a0e0e}
 </div>
 
 </main></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Imagem ampliada"><button class="cl" aria-label="Fechar">✕</button><div class="box"><img alt=""><div class="cap"><b></b><span></span></div></div></div>
 
 <script>
 (function(){
@@ -313,25 +352,40 @@ function mark(){sheet.querySelectorAll(EDIT).forEach(function(e){if(e.closest('.
 function setEdit(on){editing=on;document.body.classList.toggle('editing',on);document.getElementById('bEdit').textContent=on?'Concluir edição':'Editar ficha';mark()}
 try{var s=localStorage.getItem(KEY);if(s)sheet.innerHTML=s}catch(e){}
 function bust(){sheet.querySelectorAll('img').forEach(function(im){var a=im.getAttribute('src');if(/^assets\/[^?]+$/.test(a))im.setAttribute('src',a+'?v=3')})}
-bust();
+function ensureInv(){if(sheet.querySelector('#invsec'))return;var t=document.createElement('div');t.innerHTML=orig;var sec=t.querySelector('#invsec'),seps=sheet.querySelectorAll('.sep');if(!sec||!seps.length)return;var g=seps[0].nextElementSibling;g.parentNode.insertBefore(sec,g.nextSibling)}
+function upgrade(){bust();ensureInv();sheet.querySelectorAll('.card .ph').forEach(function(p){if(!p.querySelector('.xp')){var b=document.createElement('button');b.className='xp';b.title='Ampliar imagem';b.setAttribute('aria-label','Ampliar imagem');b.textContent='⤢';p.appendChild(b)}})}
+upgrade();
 document.getElementById('bEdit').onclick=function(){setEdit(!editing)};
 document.getElementById('bPrint').onclick=function(){window.print()};
 document.getElementById('bReset').onclick=function(){if(confirm('Apagar suas edições e voltar à ficha original?')){try{localStorage.removeItem(KEY)}catch(e){}sheet.innerHTML=orig;mark()}};
 function busy(b,on,t){b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent='Gerando…'}else b.textContent=b.dataset.t}
 function snap(type){var was=editing;setEdit(false);document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
- var o={pixelRatio:1.6,width:sheet.offsetWidth,height:sheet.offsetHeight,backgroundColor:'#d9c08e',quality:.92};
+ var o={filter:function(n){if(n.tagName==='IMG'&&!n.getAttribute('src'))return false;return !(n.classList&&(n.classList.contains('xp')||n.classList.contains('newit')||n.classList.contains('rm')))},pixelRatio:1.6,width:sheet.offsetWidth,height:sheet.offsetHeight,backgroundColor:'#d9c08e',quality:.92};
  return (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){return htmlToImage[type](sheet,o)}).then(function(u){setEdit(was);return u},function(e){setEdit(was);throw e})}
 function dl(u,n){var a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove()}
 function nome(){var h=sheet.querySelector('h1');return ((h&&h.textContent)||'ficha').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w -]/g,'').replace(/\s+/g,'-').toLowerCase()||'ficha'}
-document.getElementById('bPng').onclick=function(){var b=this;busy(b,true);snap('toPng').then(function(u){dl(u,nome()+'.png')}).catch(function(){alert('Não deu para gerar o PNG. Tente de novo.')}).then(function(){busy(b,false)})};
-document.getElementById('bPdf').onclick=function(){var b=this;busy(b,true);snap('toJpeg').then(function(u){var w=sheet.offsetWidth,h=sheet.offsetHeight,P=window.jspdf.jsPDF,d=new P({orientation:'p',unit:'pt',format:[w*.75,h*.75]});d.addImage(u,'JPEG',0,0,w*.75,h*.75);d.save(nome()+'.pdf')}).catch(function(){alert('Não deu para gerar o PDF. Tente de novo.')}).then(function(){busy(b,false)})};
+document.getElementById('bPng').onclick=function(){var b=this;busy(b,true);snap('toPng').then(function(u){dl(u,nome()+'.png')}).catch(function(e){console.error(e);alert('Não deu para gerar o PNG. Tente de novo.')}).then(function(){busy(b,false)})};
+document.getElementById('bPdf').onclick=function(){var b=this;busy(b,true);snap('toJpeg').then(function(u){var w=sheet.offsetWidth,h=sheet.offsetHeight,P=window.jspdf.jsPDF,d=new P({orientation:'p',unit:'pt',format:[w*.75,h*.75]});d.addImage(u,'JPEG',0,0,w*.75,h*.75);d.save(nome()+'.pdf')}).catch(function(e){console.error(e);alert('Não deu para gerar o PDF. Tente de novo.')}).then(function(){busy(b,false)})};
 document.getElementById('bSave').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:2,html:clean()})],{type:'application/json'}));a.download=nome()+'.json';a.click()};
-document.getElementById('bLoad').onclick=function(){var i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=function(){var r=new FileReader();r.onload=function(){try{sheet.innerHTML=JSON.parse(r.result).html;bust();mark();save()}catch(e){alert('Arquivo inválido.')}};r.readAsText(i.files[0])};i.click()};
+document.getElementById('bLoad').onclick=function(){var i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=function(){var r=new FileReader();r.onload=function(){try{sheet.innerHTML=JSON.parse(r.result).html;upgrade();mark();save()}catch(e){alert('Arquivo inválido.')}};r.readAsText(i.files[0])};i.click()};
 sheet.addEventListener('input',save);
 sheet.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches&&e.target.matches(SINGLE))e.preventDefault()});
 sheet.addEventListener('paste',function(e){if(!editing)return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
 sheet.addEventListener('focusout',function(e){var t=e.target;if(t.matches&&t.matches('li')&&t.closest('[data-list]')&&!t.textContent.trim()){t.remove();save()}});
+var lb=document.getElementById('lb');
+function closeLb(){lb.classList.remove('on')}
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.cl'))closeLb()});
+addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
+var NEWIT='<div class="ph empty"><img src="" alt=""><button class="xp" title="Ampliar imagem" aria-label="Ampliar imagem">⤢</button></div><div class="in"><div class="top"><div class="ct">Novo item</div><div class="q v">×1</div></div><div class="cd">Descreva o item aqui.</div><button class="rm">✕ Remover</button></div>';
 sheet.addEventListener('click',function(e){
+var x=e.target.closest('.xp');
+if(x){e.stopPropagation();var c=x.closest('.card'),im=x.parentNode.querySelector('img');if(!im||!im.getAttribute('src'))return;
+ lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt||'';var t=c&&c.querySelector('.ct'),d=c&&c.querySelector('.cd');
+ lb.querySelector('b').textContent=t?t.textContent:'';lb.querySelector('.cap span').textContent=d?d.textContent:'';lb.classList.add('on');lb.querySelector('.cl').focus();return}
+var ni=e.target.closest('[data-newit]');
+if(ni&&editing){var it=document.createElement('div');it.className='bx card it';it.innerHTML=NEWIT;ni.parentNode.insertBefore(it,ni);mark();var t=it.querySelector('.ct');t.focus();document.execCommand('selectAll',false,null);save();return}
+var rm=e.target.closest('.rm');
+if(rm&&editing){var card=rm.closest('.it'),nm=card.querySelector('.ct');if(confirm('Remover "'+(nm?nm.textContent.trim():'item')+'" do inventário?')){card.remove();save()}return}
 var b=e.target.closest('[data-add]');
 if(b&&editing){var ul=b.parentNode.querySelector('[data-list]'),li=document.createElement('li');
  if(b.dataset.add==='feat'){li.className='cd';li.innerHTML='<b>Nova:</b> descreva aqui.'}else{li.className='v';li.textContent='Novo item'}
@@ -339,7 +393,7 @@ if(b&&editing){var ul=b.parentNode.querySelector('[data-list]'),li=document.crea
 var d=e.target.closest('.dot');if(d&&editing){d.classList.toggle('on');save();return}
 var p=e.target.closest('.ph');if(!p||!editing)return;
 var i=document.createElement('input');i.type='file';i.accept='image/*';
-i.onchange=function(){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);p.querySelector('img').src=c.toDataURL('image/jpeg',.85);save()};im.src=r.result};r.readAsDataURL(f)};
+i.onchange=function(){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);var pi=p.querySelector('img');pi.src=c.toDataURL('image/jpeg',.82);if(!pi.alt){var cc=p.closest('.card'),tt=cc&&cc.querySelector('.ct');pi.alt=tt?tt.textContent.trim():''}p.classList.remove('empty');save()};im.src=r.result};r.readAsDataURL(f)};
 i.click()});
 function fit(){var k=Math.min(1,(innerWidth-24)/1000);stage.style.transform='scale('+k+')';wrap.style.width=1000*k+'px';wrap.style.height=stage.offsetHeight*k+'px'}
 addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(stage);fit();
