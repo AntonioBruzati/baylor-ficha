@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joana d’Arc — Ficha de Personagem</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet" crossorigin="anonymous">
+<script src="assets/vendor/html-to-image.js"></script>
+<script src="assets/vendor/jspdf.umd.min.js"></script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -28,8 +30,11 @@ background:
 box-shadow:0 0 90px rgba(0,0,0,.95),inset 0 0 70px rgba(70,40,10,.55),inset 0 0 14px rgba(40,20,5,.6)}
 .sheet::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.42;mix-blend-mode:multiply;
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
-.frame{position:absolute;inset:0;pointer-events:none;z-index:3}
+.frame{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .sheet>*:not(.frame){position:relative;z-index:1}
+.sheet div,.sheet li,.sheet span,.sheet p,.sheet h1{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.sheet h1{overflow-wrap:normal;word-break:normal}
+.defs{position:absolute;width:0;height:0}
 
 /* tipografia */
 .bk{font-family:UnifrakturMaguntia,'IM Fell English',serif;font-weight:400;color:#1e120a}
@@ -70,7 +75,7 @@ ul.bl li::marker{color:#5a0e0e}
 .hero .ph{position:absolute;left:34px;right:34px;top:0;bottom:0;border:3px solid #2b190d;border-radius:4px;box-shadow:inset 0 0 0 3px #e4d0a4,0 0 0 1px #2b190d}
 .hero .ph img{object-position:50% 0}
 .at{position:absolute;width:100px;padding:6px 4px 8px;text-align:center;z-index:2;background:rgba(240,225,190,.94)}
-.at .l{font-size:16px;line-height:1.1}
+.at .l{font-size:14.5px;line-height:1.1;overflow-wrap:normal;word-break:normal}
 .at .m{font-size:14px}
 .at .big{font-size:38px;margin-top:2px}
 .at.L{left:-6px}.at.R{right:-6px}
@@ -99,10 +104,13 @@ ul.bl li::marker{color:#5a0e0e}
 <body>
 <div id="bg"></div>
 <div class="bar">
-<button id="bEdit">Editar ficha</button><button id="bSave">Baixar ficha (.json)</button><button id="bLoad">Carregar ficha</button><button id="bReset">Restaurar original</button><button id="bPrint">Imprimir</button>
+<button id="bEdit">Editar ficha</button><button id="bPng">Baixar PNG</button><button id="bPdf">Baixar PDF</button><button id="bSave">Baixar ficha (.json)</button><button id="bLoad">Carregar ficha</button><button id="bReset">Restaurar original</button><button id="bPrint">Imprimir</button>
 </div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+
+
+<div id="wrap"><div id="stage"><main class="sheet" id="sheet">
+<svg class="defs" width="0" height="0" aria-hidden="true">
 <defs>
 <symbol id="tendril" viewBox="0 0 240 240">
  <g fill="none" stroke-linecap="round">
@@ -126,8 +134,6 @@ ul.bl li::marker{color:#5a0e0e}
 <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 2c-2 3-6 4-9 4 0 8 3 13 9 16 6-3 9-8 9-16-3 0-7-1-9-4zm-3 7 3-2 3 2-1 4 2 3-4-1-4 1 2-3z"/></symbol>
 </defs>
 </svg>
-
-<div id="wrap"><div id="stage"><main class="sheet" id="sheet">
 
 <svg class="frame" viewBox="0 0 1000 2000" preserveAspectRatio="none" aria-hidden="true">
  <rect x="14" y="14" width="972" height="1972" fill="none" stroke="#2b190d" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
@@ -203,7 +209,7 @@ ul.bl li::marker{color:#5a0e0e}
   <svg viewBox="0 0 200 26" style="display:block;width:200px;height:26px;margin:2px auto 0" aria-hidden="true"><path d="M0 13h80M120 13h80" stroke="#2b190d" stroke-width="1.2"/><path d="M98.5 1h3v7h6v3h-6v14h-3V11h-6V8h6z" fill="#1e120a"/><circle cx="84" cy="13" r="2.5" fill="#2b190d"/><circle cx="116" cy="13" r="2.5" fill="#2b190d"/></svg>
  </div>
  <div class="hero">
-  <div class="ph"><img src="assets/hero.jpg" alt="Joana d’Arc de armadura de placas e capa vermelha, com coroa de pontas e uma cruz luminosa no peito"></div>
+  <div class="ph"><img src="assets/hero.jpg?v=3" alt="Joana d’Arc de armadura de placas e capa vermelha, com coroa de pontas e uma cruz luminosa no peito"></div>
   <div class="bx at L" style="top:24px"><div class="l">Força</div><div class="m v">(+1)</div><div class="big v">12</div></div>
   <div class="bx at L" style="top:calc(50% - 60px)"><div class="l">Destreza</div><div class="m v">(+2)</div><div class="big v">14</div></div>
   <div class="bx at L" style="bottom:24px"><div class="l">Constituição</div><div class="m v">(+1)</div><div class="big v">13</div></div>
@@ -263,16 +269,16 @@ ul.bl li::marker{color:#5a0e0e}
 <!-- imagens de equipamento, no mesmo esquema de antes -->
 <div class="sep"><div class="t" style="font-size:28px">Armas &amp; Equipamento</div></div>
 <div style="display:flex;gap:20px">
- <div class="bx card" style="flex:1"><div class="ph"><img src="assets/armadura.jpg" alt="Armadura de placas escura com detalhes vermelhos" style="object-position:50% 30%"></div>
+ <div class="bx card" style="flex:1"><div class="ph"><img src="assets/armadura.jpg?v=3" alt="Armadura de placas escura com detalhes vermelhos" style="object-position:50% 30%"></div>
   <div class="in"><div class="ct">Armadura de Placas</div><div class="cd">Placas escuras com manoplas, sobre a capa vermelha.</div></div></div>
- <div class="bx card" style="flex:1"><div class="ph"><img src="assets/simbolo.jpg" alt="Cruz luminosa no peito da armadura" style="object-position:50% 45%"></div>
+ <div class="bx card" style="flex:1"><div class="ph"><img src="assets/simbolo.jpg?v=3" alt="Cruz luminosa no peito da armadura" style="object-position:50% 45%"></div>
   <div class="in"><div class="ct">Símbolo Sagrado</div><div class="cd">Cruz que brilha no peito, foco da fé de Joana.</div></div></div>
- <div class="bx card" style="flex:1"><div class="ph"><img src="assets/capa.jpg" alt="Capa vermelha rasgada" style="object-position:50% 30%"></div>
+ <div class="bx card" style="flex:1"><div class="ph"><img src="assets/capa.jpg?v=3" alt="Capa vermelha rasgada" style="object-position:50% 30%"></div>
   <div class="in"><div class="ct">Capa Real</div><div class="cd">Capa vermelha longa, de bordas rasgadas.</div></div></div>
 </div>
 
 <div style="display:flex;gap:20px;align-items:stretch">
- <div class="bx" style="width:300px;flex:none;padding:0;overflow:hidden"><div class="ph" style="height:100%;min-height:225px"><img src="assets/head.jpg" alt="Rosto de Joana d’Arc, com cabelo preto cacheado e coroa vermelha de pontas" style="object-position:50% 30%"></div></div>
+ <div class="bx" style="width:300px;flex:none;align-self:flex-start;padding:0;overflow:hidden"><div class="ph" style="height:300px"><img src="assets/head.jpg?v=3" alt="Rosto de Joana d’Arc, com cabelo preto cacheado e coroa vermelha de pontas" style="object-position:50% 30%"></div></div>
  <div style="flex:1;display:flex;flex-direction:column;gap:12px">
   <div class="bx"><div class="t" style="text-align:left">Aparência</div>
   <p class="txt">Cabelo preto, curto e cacheado, com franja. Usa uma coroa vermelha de pontas, armadura de placas escura e uma longa capa vermelha. Uma cruz luminosa brilha no peito da armadura.</p></div>
@@ -306,11 +312,21 @@ function save(){try{localStorage.setItem(KEY,clean())}catch(e){alert('Não deu p
 function mark(){sheet.querySelectorAll(EDIT).forEach(function(e){if(e.closest('.frame'))return;if(e.querySelector('.v'))return;if(editing)e.setAttribute('contenteditable','true');else e.removeAttribute('contenteditable')})}
 function setEdit(on){editing=on;document.body.classList.toggle('editing',on);document.getElementById('bEdit').textContent=on?'Concluir edição':'Editar ficha';mark()}
 try{var s=localStorage.getItem(KEY);if(s)sheet.innerHTML=s}catch(e){}
+function bust(){sheet.querySelectorAll('img').forEach(function(im){var a=im.getAttribute('src');if(/^assets\/[^?]+$/.test(a))im.setAttribute('src',a+'?v=3')})}
+bust();
 document.getElementById('bEdit').onclick=function(){setEdit(!editing)};
 document.getElementById('bPrint').onclick=function(){window.print()};
 document.getElementById('bReset').onclick=function(){if(confirm('Apagar suas edições e voltar à ficha original?')){try{localStorage.removeItem(KEY)}catch(e){}sheet.innerHTML=orig;mark()}};
-document.getElementById('bSave').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:2,html:clean()})],{type:'application/json'}));a.download='joana-ficha.json';a.click()};
-document.getElementById('bLoad').onclick=function(){var i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=function(){var r=new FileReader();r.onload=function(){try{sheet.innerHTML=JSON.parse(r.result).html;mark();save()}catch(e){alert('Arquivo inválido.')}};r.readAsText(i.files[0])};i.click()};
+function busy(b,on,t){b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent='Gerando…'}else b.textContent=b.dataset.t}
+function snap(type){var was=editing;setEdit(false);document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
+ var o={pixelRatio:1.6,width:sheet.offsetWidth,height:sheet.offsetHeight,backgroundColor:'#d9c08e',quality:.92};
+ return (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){return htmlToImage[type](sheet,o)}).then(function(u){setEdit(was);return u},function(e){setEdit(was);throw e})}
+function dl(u,n){var a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove()}
+function nome(){var h=sheet.querySelector('h1');return ((h&&h.textContent)||'ficha').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w -]/g,'').replace(/\s+/g,'-').toLowerCase()||'ficha'}
+document.getElementById('bPng').onclick=function(){var b=this;busy(b,true);snap('toPng').then(function(u){dl(u,nome()+'.png')}).catch(function(){alert('Não deu para gerar o PNG. Tente de novo.')}).then(function(){busy(b,false)})};
+document.getElementById('bPdf').onclick=function(){var b=this;busy(b,true);snap('toJpeg').then(function(u){var w=sheet.offsetWidth,h=sheet.offsetHeight,P=window.jspdf.jsPDF,d=new P({orientation:'p',unit:'pt',format:[w*.75,h*.75]});d.addImage(u,'JPEG',0,0,w*.75,h*.75);d.save(nome()+'.pdf')}).catch(function(){alert('Não deu para gerar o PDF. Tente de novo.')}).then(function(){busy(b,false)})};
+document.getElementById('bSave').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:2,html:clean()})],{type:'application/json'}));a.download=nome()+'.json';a.click()};
+document.getElementById('bLoad').onclick=function(){var i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=function(){var r=new FileReader();r.onload=function(){try{sheet.innerHTML=JSON.parse(r.result).html;bust();mark();save()}catch(e){alert('Arquivo inválido.')}};r.readAsText(i.files[0])};i.click()};
 sheet.addEventListener('input',save);
 sheet.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches&&e.target.matches(SINGLE))e.preventDefault()});
 sheet.addEventListener('paste',function(e){if(!editing)return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
