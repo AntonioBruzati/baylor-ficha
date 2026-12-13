@@ -5,146 +5,329 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baylor — Ficha de Personagem</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%89%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#000;min-height:100vh;font-family:'EB Garamond',Georgia,serif;color:#2a1d12}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;filter:blur(.6px)}
-.bar{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:16px 12px 0}
-.bar button{background:rgba(20,16,10,.85);color:#f1e6cb;border:1px solid #a8842c;border-radius:8px;padding:8px 14px;min-height:44px;font:600 13px Cinzel,Georgia,serif;cursor:pointer}
-.bar button:hover{background:#58180d}
+html,body{margin:0}
+body{background:#050403;min-height:100vh;font-family:'IM Fell English',Georgia,serif;color:#2a1a0e}
+#bg{position:fixed;inset:0;z-index:0;background:url(assets/bg.webp) center 30%/cover no-repeat}
+#bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(0,0,0,.15) 0%,rgba(0,0,0,.6) 60%,rgba(0,0,0,.92) 100%)}
+.bar{position:relative;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:16px 12px 0}
+.bar button{background:rgba(14,10,6,.85);color:#e8cf8f;border:1px solid #8a6a2c;border-radius:6px;padding:8px 14px;min-height:44px;font:15px 'IM Fell English SC',Georgia,serif;letter-spacing:.5px;cursor:pointer;backdrop-filter:blur(2px)}
+.bar button:hover{background:#3d0d0d;border-color:#c9a24a}
 #wrap{position:relative;z-index:1;margin:16px auto 40px}
 #stage{width:1000px;transform-origin:0 0}
-.sheet{width:1000px;border:6px double #58180d;padding:32px 38px 36px;background:radial-gradient(ellipse at 50% 40%,#f6edd6 0%,#ead9b3 100%);font-size:16px;display:flex;flex-direction:column;gap:20px;box-shadow:0 0 70px rgba(0,0,0,.9)}
-.lb{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#6b5a43}
-.bx{background:#f8f0dc;border:2px solid #58180d;border-radius:10px}
-.ab{display:flex;align-items:center;gap:12px;padding:0 12px;flex:1}
-.ci{width:56px;height:56px;border-radius:50%;border:3px double #58180d;display:flex;align-items:center;justify-content:center;font-family:Cinzel,Georgia,serif;font-size:26px;font-weight:700;color:#58180d;background:#f1e6cb;flex:none}
-.an{font-family:Cinzel,Georgia,serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.h2{font-family:Cinzel,Georgia,serif;font-size:18px;font-weight:700;color:#58180d;letter-spacing:1px;margin:0 0 8px;border-bottom:1px solid #a8842c;padding-bottom:4px}
-.fv{font-size:20px;font-weight:600;border-bottom:1px solid #6b5a43;padding-bottom:2px;margin-bottom:3px;min-height:27px}
-.sb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;text-align:center}
-.sv{font-family:Cinzel,Georgia,serif;font-size:28px;font-weight:700;color:#58180d;line-height:1.1}
-.ct{font-family:Cinzel,Georgia,serif;font-size:17px;font-weight:700;color:#58180d;margin-bottom:4px}
-.cd{font-size:14.5px;line-height:1.4;color:#3f3122}
-.txt{margin:0;font-size:15.5px;line-height:1.5;color:#3f3122}
-.ph{position:relative;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
-.ph::after{content:'Trocar imagem';position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);color:#fff;font:600 15px Cinzel,Georgia,serif}
-.add{display:none;margin-top:8px;border:1px dashed #58180d;background:none;color:#58180d;border-radius:6px;padding:6px 10px;font:600 12px Cinzel,serif;cursor:pointer}
+
+/* pergaminho */
+.sheet{position:relative;width:1000px;padding:58px 50px 60px;font-size:15px;display:flex;flex-direction:column;gap:16px;
+background:
+ radial-gradient(ellipse 30% 22% at 18% 12%,rgba(120,80,30,.16),transparent 70%),
+ radial-gradient(ellipse 26% 18% at 84% 58%,rgba(110,70,25,.14),transparent 70%),
+ radial-gradient(ellipse 22% 14% at 40% 88%,rgba(120,75,30,.15),transparent 70%),
+ radial-gradient(ellipse at 50% 45%,#ecdcb6 0%,#dfc89a 60%,#c9a96f 100%);
+box-shadow:0 0 90px rgba(0,0,0,.95),inset 0 0 70px rgba(70,40,10,.55),inset 0 0 14px rgba(40,20,5,.6)}
+.sheet::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.42;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.frame{position:absolute;inset:0;pointer-events:none;z-index:3}
+.sheet>*:not(.frame){position:relative;z-index:1}
+
+/* tipografia */
+.bk{font-family:UnifrakturMaguntia,'IM Fell English',serif;font-weight:400;color:#1e120a}
+.sc{font-family:'IM Fell English SC',Georgia,serif}
+h1.bk{margin:0;font-size:84px;line-height:1;text-align:center;letter-spacing:1px;text-shadow:0 1px 0 rgba(255,240,200,.4)}
+.t{font-family:UnifrakturMaguntia,serif;font-size:23px;text-align:center;margin:0 0 6px;color:#1e120a}
+.l{font-family:'IM Fell English SC',Georgia,serif;font-size:15px;color:#3a2414}
+.v{font-size:17px;color:#2a1a0e}
+.cd{font-size:14.5px;line-height:1.35;color:#2f1f12}
+.cd b,.ct{font-family:'IM Fell English SC',Georgia,serif;font-weight:400;color:#5a0e0e}
+.ct{font-size:17px;margin-bottom:2px}
+.txt{margin:0;font-size:15.5px;line-height:1.5;color:#2f1f12}
+
+/* caixas */
+.bx{position:relative;border:2px solid #2b190d;border-radius:3px;background:rgba(248,236,206,.42);padding:8px 12px;
+box-shadow:inset 0 0 0 3px rgba(236,220,182,.9),inset 0 0 0 4px #2b190d,inset 0 0 18px rgba(90,55,20,.25)}
+.bx::before,.bx::after{content:'';position:absolute;width:7px;height:7px;background:#2b190d;transform:rotate(45deg);top:-5px;left:-5px}
+.bx::after{left:auto;right:-5px}
+.row{display:flex;gap:10px}
+.ico{flex:none;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border:2px solid #2b190d;border-radius:3px;background:rgba(248,236,206,.5)}
+.ico svg{width:30px;height:30px;fill:#1e120a}
+.big{font-size:30px;line-height:1;color:#1e120a;text-align:center}
+.mid{text-align:center}
+
+/* listas */
+ul.ls{list-style:none;margin:0;padding:0}
+ul.ls li{display:flex;align-items:center;gap:8px;font-size:14.5px;line-height:1.45}
+ul.ls li .n{flex:1}
+.dot{flex:none;width:11px;height:11px;border:1.5px solid #2b190d;border-radius:50%;background:rgba(255,245,220,.6)}
+.dot.on{background:#2b190d;box-shadow:inset 0 0 0 2px #e4d0a4}
+ul.bl{margin:0;padding-left:18px}
+ul.bl li{font-size:14.5px;line-height:1.5}
+ul.bl li::marker{color:#5a0e0e}
+.sv{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:1px 6px}.sv .v{font-size:13px;white-space:nowrap}
+
+/* centro */
+.hero{position:relative;flex:1;min-height:700px}
+.hero .ph{position:absolute;left:34px;right:34px;top:0;bottom:0;border:3px solid #2b190d;border-radius:4px;box-shadow:inset 0 0 0 3px #e4d0a4,0 0 0 1px #2b190d}
+.hero .ph img{object-position:50% 0}
+.at{position:absolute;width:100px;padding:6px 4px 8px;text-align:center;z-index:2;background:rgba(240,225,190,.94)}
+.at .l{font-size:16px;line-height:1.1}
+.at .m{font-size:14px}
+.at .big{font-size:38px;margin-top:2px}
+.at.L{left:-6px}.at.R{right:-6px}
+
+/* imagens editáveis */
+.ph{position:relative;overflow:hidden;background:#1a120a}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:sepia(.18) contrast(1.04)}
+.ph::after{content:'Trocar imagem';position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);color:#fff;font:16px 'IM Fell English SC',serif}
+.card{padding:0;overflow:hidden}
+.card .ph{height:250px;border-bottom:2px solid #2b190d}
+.card .in{padding:8px 12px 10px}
+
+.sep{display:flex;align-items:center;gap:12px;margin:2px 0 -4px}
+.sep::before,.sep::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#2b190d 15%,#2b190d 85%,transparent)}
+.sep .t{margin:0}
+
+.add{display:none;margin-top:6px;border:1px dashed #5a0e0e;background:none;color:#5a0e0e;border-radius:4px;padding:4px 10px;font:13px 'IM Fell English SC',serif;cursor:pointer}
 .editing .add{display:inline-block}
 .editing .ph{cursor:pointer}.editing .ph:hover::after{display:flex}
-.editing [contenteditable]{outline:1px dashed rgba(88,24,13,.5);outline-offset:2px;cursor:text}
-.editing [contenteditable]:focus{outline:2px solid #a8842c;background:rgba(168,132,44,.14)}
+.editing .dot{cursor:pointer}
+.editing [contenteditable]{outline:1px dashed rgba(90,14,14,.5);outline-offset:2px;cursor:text}
+.editing [contenteditable]:focus{outline:2px solid #8a6a2c;background:rgba(138,106,44,.15)}
 @media print{#bg,.bar{display:none}body{background:#fff}#stage{transform:none!important}#wrap{width:auto!important;height:auto!important;margin:0}.sheet{box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
+<div id="bg"></div>
 <div class="bar">
 <button id="bEdit">Editar ficha</button><button id="bSave">Baixar ficha (.json)</button><button id="bLoad">Carregar ficha</button><button id="bReset">Restaurar original</button><button id="bPrint">Imprimir</button>
 </div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="tendril" viewBox="0 0 240 240">
+ <g fill="none" stroke-linecap="round">
+  <g stroke="#1a0f08">
+   <path id="p1" pathLength="100" d="M0 6 C60 4 96 30 92 66 C88 98 52 104 44 82 C38 64 60 54 70 66"/>
+   <path id="p2" pathLength="100" d="M6 0 C4 60 26 110 70 122 C108 132 128 104 112 86 C100 74 84 84 92 96"/>
+   <path id="p3" pathLength="100" d="M0 0 C40 30 70 40 120 26 C160 14 190 30 186 56 C183 76 160 76 160 62"/>
+  </g>
+ </g>
+</symbol>
+<symbol id="vine" viewBox="0 0 60 260">
+ <path pathLength="100" d="M2 0 C40 40 -10 80 30 120 C60 150 10 190 34 230 C40 242 52 244 50 232" fill="none" stroke="#1a0f08" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm0 2.2 6 2.2V11c0 4-2.6 7.6-6 8.9V4.2z"/></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><path d="M7 2h4l1 3 1-3h4l-3 6.2A6 6 0 1 1 10 8.2L7 2zm5 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 1.6.9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.2.9-1.9z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1l2 8.5L22 12l-8 2.5L12 23l-2-8.5L2 12l8-2.5z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.7 1.2 5.4 3.2 1.7-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></symbol>
+<symbol id="i-feather" viewBox="0 0 24 24"><path d="M21 3c-6 0-11 3-13.5 8.5L5 17l-2 4 1.5.5 2-4.2C12 17 18 12 21 3zM8 15c1-3 3.5-6.4 7.6-8.6C13 9 10.8 12 9.8 15H8z"/></symbol>
+<symbol id="i-boot" viewBox="0 0 24 24"><path d="M7 2h7v9l5 3c1.5.9 2 2 2 3.5V20H4v-3l2-2V2zm-1 19h15v1H6z"/></symbol>
+<symbol id="i-axe" viewBox="0 0 24 24"><path d="M13 3c4 0 8 3 8 8l-5-1-2 2 6 9-2 1-6-9-2 2 1 5c-5 0-8-4-8-8l5 1 2-2-1-3 1-1 3 1 2-2-2-3z"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 2c-2 3-6 4-9 4 0 8 3 13 9 16 6-3 9-8 9-16-3 0-7-1-9-4zm-3 7 3-2 3 2-1 4 2 3-4-1-4 1 2-3z"/></symbol>
+</defs>
+</svg>
+
 <div id="wrap"><div id="stage"><main class="sheet" id="sheet">
 
-<div style="display:flex;gap:32px;align-items:flex-end">
-<div style="width:300px;flex:none">
-<h1 style="margin:0;font-family:Cinzel,Georgia,serif;font-size:58px;line-height:1.05;color:#58180d;letter-spacing:2px">Baylor</h1>
-<div class="lb" style="border-top:1px solid #6b5a43;padding-top:3px;margin-top:2px">Nome do Personagem</div>
+<svg class="frame" viewBox="0 0 1000 2000" preserveAspectRatio="none" aria-hidden="true">
+ <rect x="14" y="14" width="972" height="1972" fill="none" stroke="#2b190d" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+ <rect x="21" y="21" width="958" height="1958" fill="none" stroke="#2b190d" stroke-width="1" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="frame" id="corners" style="overflow:hidden" aria-hidden="true"></div>
+
+<!-- três colunas, no modelo da ficha padrão -->
+<div style="display:flex;gap:14px;align-items:stretch">
+
+<!-- ESQUERDA -->
+<div style="width:232px;flex:none;display:flex;flex-direction:column;gap:9px">
+ <div class="bx mid" style="width:130px"><div class="l">Nível Total</div><div class="big v">1</div></div>
+ <div class="bx"><div class="v"><span class="sc">Classe:</span> <span class="v">Guerreiro</span></div><div class="v"><span class="sc">Subclasse:</span> <span class="v">Campeão</span></div></div>
+ <div class="row" style="align-items:center"><div class="ico"><svg><use href="#i-shield"/></svg></div><div class="bx mid" style="flex:1;padding:4px 8px"><div class="l">Moedas de Herói</div><div class="v" style="font-size:20px">—</div></div></div>
+ <div class="row" style="align-items:center"><div class="ico"><svg><use href="#i-medal"/></svg></div><div class="bx mid" style="flex:1;padding:4px 8px"><div class="l">Medalhas de Herói</div><div class="v" style="font-size:20px">0</div></div></div>
+ <div class="row" style="align-items:center"><div class="ico"><svg><use href="#i-star"/></svg></div><div class="bx mid" style="flex:1;padding:4px 8px"><div class="l">Bônus de Proficiência</div><div class="v" style="font-size:20px">+2</div></div></div>
+
+ <div class="bx">
+  <div class="t">Atributos</div>
+  <ul class="ls">
+   <li><span class="dot on"></span><span class="n v">Força</span><span class="v">16 (+3)</span></li>
+   <li><span class="dot"></span><span class="n v">Destreza</span><span class="v">12 (+1)</span></li>
+   <li><span class="dot on"></span><span class="n v">Constituição</span><span class="v">— (—)</span></li>
+   <li><span class="dot"></span><span class="n v">Inteligência</span><span class="v">16 (+3)</span></li>
+   <li><span class="dot"></span><span class="n v">Sabedoria</span><span class="v">— (—)</span></li>
+   <li><span class="dot"></span><span class="n v">Carisma</span><span class="v">10 (+0)</span></li>
+  </ul>
+  <div class="t" style="font-size:19px;margin:8px 0 2px">Testes de Salvaguarda</div>
+  <div class="sv">
+   <span class="v">Força (+5)</span><span class="v">Destreza (+1)</span>
+   <span class="v">Constituição (—)</span><span class="v">Sabedoria (—)</span>
+   <span class="v">Inteligência (+3)</span><span class="v">Carisma (+0)</span>
+  </div>
+ </div>
+
+ <div class="bx" style="flex:1">
+  <div class="t">Perícias</div>
+  <ul class="ls">
+   <li><span class="dot"></span><span class="n v">Acrobacia (+1)</span></li>
+   <li><span class="dot"></span><span class="n v">Atuação (+0)</span></li>
+   <li><span class="dot"></span><span class="n v">Arcana (+3)</span></li>
+   <li><span class="dot"></span><span class="n v">Atletismo (+3)</span></li>
+   <li><span class="dot"></span><span class="n v">Enganação (+0)</span></li>
+   <li><span class="dot"></span><span class="n v">História (+3)</span></li>
+   <li><span class="dot"></span><span class="n v">Intuição (—)</span></li>
+   <li><span class="dot"></span><span class="n v">Investigação (+3)</span></li>
+   <li><span class="dot"></span><span class="n v">Lidar com Animais (—)</span></li>
+   <li><span class="dot"></span><span class="n v">Medicina (—)</span></li>
+   <li><span class="dot"></span><span class="n v">Natureza (+3)</span></li>
+   <li><span class="dot"></span><span class="n v">Percepção (—)</span></li>
+   <li><span class="dot"></span><span class="n v">Persuasão (+0)</span></li>
+   <li><span class="dot"></span><span class="n v">Prestidigitação (+1)</span></li>
+   <li><span class="dot"></span><span class="n v">Religião (+3)</span></li>
+   <li><span class="dot"></span><span class="n v">Sobrevivência (—)</span></li>
+  </ul>
+ </div>
+
+ <div class="bx">
+  <div class="t">Habilidades</div>
+  <ul class="bl" data-list>
+   <li class="v">Retomar o Fôlego</li>
+   <li class="v">Estilo de Luta</li>
+  </ul>
+  <button class="add" data-add="li">＋ Habilidade</button>
+ </div>
 </div>
-<div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 20px">
-<div><div class="fv">Guerreiro 1</div><div class="lb">Classe e Nível</div></div>
-<div><div class="fv">Draconato</div><div class="lb">Raça</div></div>
-<div><div class="fv">34 anos</div><div class="lb">Idade</div></div>
-<div><div class="fv">Campeão</div><div class="lb">Subclasse</div></div>
-<div><div class="fv">2,11 m</div><div class="lb">Altura</div></div>
-<div><div class="fv">—</div><div class="lb">Tendência</div></div>
+
+<!-- CENTRO -->
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
+ <div>
+  <h1 class="bk">Baylor</h1>
+  <svg viewBox="0 0 200 26" style="display:block;width:200px;height:26px;margin:2px auto 0" aria-hidden="true"><path d="M0 13h80M120 13h80" stroke="#2b190d" stroke-width="1.2"/><path d="M100 1l5 12-5 12-5-12z" fill="#5a0e0e"/><circle cx="84" cy="13" r="2.5" fill="#2b190d"/><circle cx="116" cy="13" r="2.5" fill="#2b190d"/></svg>
+ </div>
+ <div class="hero">
+  <div class="ph"><img src="assets/hero.jpg" alt="Baylor, draconato de armadura preta e dourada, com escudo da Hidra e machado"></div>
+  <div class="bx at L" style="top:24px"><div class="l">Força</div><div class="m v">(+3)</div><div class="big v">16</div></div>
+  <div class="bx at L" style="top:calc(50% - 60px)"><div class="l">Destreza</div><div class="m v">(+1)</div><div class="big v">12</div></div>
+  <div class="bx at L" style="bottom:24px"><div class="l">Constituição</div><div class="m v">(—)</div><div class="big v">—</div></div>
+  <div class="bx at R" style="top:24px"><div class="l">Inteligência</div><div class="m v">(+3)</div><div class="big v">16</div></div>
+  <div class="bx at R" style="top:calc(50% - 60px)"><div class="l">Sabedoria</div><div class="m v">(—)</div><div class="big v">—</div></div>
+  <div class="bx at R" style="bottom:24px"><div class="l">Carisma</div><div class="m v">(+0)</div><div class="big v">10</div></div>
+ </div>
+ <div class="bx" id="feat" style="padding:10px 16px;min-height:190px">
+  <div class="t">Características e Traços</div>
+  <ul class="bl" data-list>
+   <li class="cd"><b>Retomar o Fôlego:</b> uma vez por descanso, recupera 1d10 + nível em pontos de vida.</li>
+   <li class="cd"><b>Estilo de Luta:</b> a escolher.</li>
+   <li class="cd"><b>Campeão:</b> subclasse escolhida a partir do nível 3.</li>
+  </ul>
+  <button class="add" data-add="feat">＋ Característica</button>
+ </div>
+</div>
+
+<!-- DIREITA -->
+<div style="width:232px;flex:none;display:flex;flex-direction:column;gap:9px">
+ <div class="bx">
+  <div class="ct" style="font-size:19px">Raça: <span class="v" style="font-size:19px;color:#5a0e0e">Draconato</span></div>
+  <div class="cd">Atributo de Raça:</div><div class="cd v">—</div>
+  <div class="cd" style="margin-top:4px">34 anos · 2,11 m · Tendência —</div>
+ </div>
+ <div class="bx row" style="align-items:center"><div class="ico" style="border:0;background:none"><svg><use href="#i-axe"/></svg></div><div style="flex:1"><div class="ct">Classe: <span class="v" style="color:#5a0e0e;font-size:17px">Guerreiro</span></div><div class="cd">Atributo da Classe:</div><div class="cd v">Retomar o Fôlego (1d10 + nível).</div></div></div>
+ <div class="bx row" style="align-items:center"><div class="ico" style="border:0;background:none"><svg><use href="#i-star"/></svg></div><div style="flex:1"><div class="ct">Subclasse: <span class="v" style="color:#5a0e0e;font-size:17px">Campeão</span></div><div class="cd">Atributo da Subclasse:</div><div class="cd v">Liberado a partir do nível 3.</div></div></div>
+ <div class="bx">
+  <div class="row" style="align-items:center"><div class="ico" style="border:0;background:none"><svg><use href="#i-heart"/></svg></div><div class="mid" style="flex:1"><div class="l" style="font-size:17px">Pontos de Vida</div><div class="big v" style="font-size:26px">—</div></div></div>
+  <div class="row" style="align-items:center;margin-top:4px"><div class="ico" style="border:0;background:none"><svg><use href="#i-star"/></svg></div><div class="mid" style="flex:1"><div class="l" style="font-size:17px">Pontos de Mana</div><div class="big v" style="font-size:26px">—</div></div></div>
+ </div>
+ <div class="bx row" style="align-items:center"><div class="ico" style="border:0;background:none"><svg><use href="#i-shield"/></svg></div><div class="mid" style="flex:1"><div class="l" style="font-size:18px">Classe de Armadura</div><div class="big v" style="font-size:34px">3</div></div></div>
+ <div class="row">
+  <div class="bx mid" style="flex:1;padding:6px 4px"><div class="l"><svg style="width:15px;height:15px;vertical-align:-2px;fill:#2b190d"><use href="#i-feather"/></svg> Iniciativa</div><div class="big v" style="font-size:26px">+1</div></div>
+  <div class="bx mid" style="flex:1;padding:6px 4px"><div class="l"><svg style="width:15px;height:15px;vertical-align:-2px;fill:#2b190d"><use href="#i-boot"/></svg> Velocidade</div><div class="big v" style="font-size:26px">—</div></div>
+ </div>
+ <div class="bx">
+  <div class="t">Idiomas</div>
+  <ul class="bl" data-list>
+   <li class="v">Comum</li>
+   <li class="v">Dracônico</li>
+  </ul>
+  <button class="add" data-add="li">＋ Idioma</button>
+ </div>
+ <div class="bx" style="flex:1">
+  <div class="t">Equipamentos</div>
+  <ul class="bl" data-list>
+   <li class="v">Machado de Uma Mão</li>
+   <li class="v">Escudo da Hidra</li>
+   <li class="v">Armadura preta e dourada</li>
+   <li class="v">Capa rasgada</li>
+  </ul>
+  <button class="add" data-add="li">＋ Equipamento</button>
+ </div>
 </div>
 </div>
 
-<div style="display:flex;gap:20px;min-height:507px">
-<div style="width:170px;flex:none;display:flex;flex-direction:column;gap:10px">
-<div class="bx ab"><div class="ci">+3</div><div class="an">Força</div></div>
-<div class="bx ab"><div class="ci">+1</div><div class="an">Destreza</div></div>
-<div class="bx ab"><div class="ci">—</div><div class="an">Const.</div></div>
-<div class="bx ab"><div class="ci">+3</div><div class="an">Intelig.</div></div>
-<div class="bx ab"><div class="ci">—</div><div class="an">Sabedoria</div></div>
-<div class="bx ab"><div class="ci">+0</div><div class="an">Carisma</div></div>
+<!-- armas, como na ficha anterior -->
+<div class="sep"><div class="t" style="font-size:28px">Armas &amp; Equipamento</div></div>
+<div style="display:flex;gap:20px">
+ <div class="bx card" style="flex:1"><div class="ph"><img src="assets/axe.jpg" alt="Machado de uma mão"></div>
+  <div class="in"><div class="ct">Machado de Uma Mão</div><div class="cd">Dois lados, com uma ponta fina na parte de cima.</div></div></div>
+ <div class="bx card" style="flex:1"><div class="ph"><img src="assets/shield.jpg" alt="Escudo da Hidra"></div>
+  <div class="in"><div class="ct">Escudo da Hidra</div><div class="cd">Preto e dourado, com o símbolo de um dragão de três cabeças.</div></div></div>
+ <div class="bx card" style="flex:1"><div class="ph"><img src="assets/armor.jpg" alt="Armadura preta e dourada com capa rasgada"></div>
+  <div class="in"><div class="ct">Armadura &amp; Capa</div><div class="cd">Armadura preta e dourada. Capa rasgada, marcada por queimaduras de longas batalhas.</div></div></div>
 </div>
 
-<div class="bx" style="width:412px;height:507px;flex:none;border:3px solid #58180d;padding:3px">
-<div class="ph" style="width:400px;height:495px;outline:1px solid #a8842c;border-radius:6px"><img src="assets/hero.jpg" alt="Baylor, draconato de armadura preta e dourada, com escudo da Hidra e machado" style="object-position:50% 0"></div>
-</div>
-
-<div style="flex:1;display:flex;flex-direction:column;gap:10px;min-width:0">
-<div style="display:flex;gap:10px;height:76px">
-<div class="bx sb"><div class="sv">3</div><div class="lb">Armadura</div></div>
-<div class="bx sb"><div class="sv">—</div><div class="lb">Iniciativa</div></div>
-<div class="bx sb"><div class="sv">—</div><div class="lb">Desloc.</div></div>
-</div>
-<div class="bx sb" style="flex:none;height:62px"><div class="sv" style="font-size:24px">—</div><div class="lb">Pontos de Vida</div></div>
-<div class="bx" id="feat" style="padding:10px 12px;flex:none">
-<div class="ct">Características</div>
-<div class="cd"><b>Retomar o Fôlego:</b> uma vez por descanso, recupera 1d10 + nível em pontos de vida.</div>
-<div class="cd" style="margin-top:4px"><b>Estilo de Luta:</b> a escolher.</div>
-<div class="cd" style="margin-top:4px"><b>Campeão:</b> subclasse escolhida a partir do nível 3.</div>
-<button class="add" data-add>＋ Característica</button>
-</div>
-<div class="ph" style="flex:1;min-height:130px;border:3px solid #58180d;border-radius:10px"><img src="assets/head.jpg" alt="Close do rosto de Baylor, com olhos azuis e chifres curvados para trás" style="object-position:50% 15%"></div>
-</div>
-</div>
-
-<div>
-<h2 class="h2">Armas &amp; Equipamento</h2>
-<div style="display:flex;gap:22px">
-<div class="bx" style="width:292px;overflow:hidden"><div class="ph" style="height:270px"><img src="assets/axe.jpg" alt="Machado de uma mão"></div>
-<div style="padding:8px 12px 10px"><div class="ct">Machado de Uma Mão</div><div class="cd">Dois lados, com uma ponta fina na parte de cima.</div></div></div>
-<div class="bx" style="width:292px;overflow:hidden"><div class="ph" style="height:270px"><img src="assets/shield.jpg" alt="Escudo da Hidra"></div>
-<div style="padding:8px 12px 10px"><div class="ct">Escudo da Hidra</div><div class="cd">Preto e dourado, com o símbolo de um dragão de três cabeças.</div></div></div>
-<div class="bx" style="width:292px;overflow:hidden"><div class="ph" style="height:270px"><img src="assets/armor.jpg" alt="Armadura preta e dourada com capa rasgada"></div>
-<div style="padding:8px 12px 10px"><div class="ct">Armadura &amp; Capa</div><div class="cd">Armadura preta e dourada. Capa rasgada, marcada por queimaduras de longas batalhas.</div></div></div>
-</div>
-</div>
-
-<div style="display:flex;gap:28px">
-<div style="flex:1"><h2 class="h2">Aparência</h2>
-<p class="txt">Escamas cinza-escuras, olhos de um azul intenso e chifres curvados para trás. Corpo mais humanoide, mas com traços dracônicos, e mais alto que a maioria de sua raça.</p></div>
-<div style="flex:1"><h2 class="h2">História</h2>
-<p class="txt">Baylor sempre foi obstinado. Desde criança treinava a força física e as armas, movido pela grandeza do pai, tão elogiado por todos. Passava noites em claro estudando guerras, mesmo com o reino em paz há muito tempo. Tornou-se um grande homem na luta e nos estudos do reino.</p></div>
+<div style="display:flex;gap:20px;align-items:stretch">
+ <div class="bx" style="width:300px;flex:none;padding:0;overflow:hidden"><div class="ph" style="height:100%;min-height:225px"><img src="assets/head.jpg" alt="Close do rosto de Baylor, com olhos azuis e chifres curvados para trás" style="object-position:50% 15%"></div></div>
+ <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+  <div class="bx"><div class="t" style="text-align:left">Aparência</div>
+  <p class="txt">Escamas cinza-escuras, olhos de um azul intenso e chifres curvados para trás. Corpo mais humanoide, mas com traços dracônicos, e mais alto que a maioria de sua raça.</p></div>
+  <div class="bx" style="flex:1"><div class="t" style="text-align:left">História</div>
+  <p class="txt">Baylor sempre foi obstinado. Desde criança treinava a força física e as armas, movido pela grandeza do pai, tão elogiado por todos. Passava noites em claro estudando guerras, mesmo com o reino em paz há muito tempo. Tornou-se um grande homem na luta e nos estudos do reino.</p></div>
+ </div>
 </div>
 
 </main></div></div>
 
 <script>
 (function(){
-var KEY='baylor-ficha-v1',sheet=document.getElementById('sheet'),stage=document.getElementById('stage'),wrap=document.getElementById('wrap');
-var EDIT='h1,h2,.fv,.lb,.ci,.an,.sv,.ct,.cd,.txt',SINGLE='h1,.fv,.lb,.ci,.an,.sv',editing=false,orig=sheet.innerHTML;
+var KEY='baylor-ficha-v2',sheet=document.getElementById('sheet'),stage=document.getElementById('stage'),wrap=document.getElementById('wrap');
+var EDIT='h1,.t,.l,.v,.ct,.cd,.txt',SINGLE='h1,.t,.l,.v,.ct',editing=false;
+
+/* tentáculos nos cantos e nas laterais */
+function tendril(x,y,sx,sy,sz){var s='<svg viewBox="0 0 240 240" style="position:absolute;width:'+sz+'px;height:'+sz+'px;left:'+x+';top:'+y+';transform:scale('+sx+','+sy+')" aria-hidden="true"><g fill="none" stroke-linecap="round">';
+ ['p1','p2','p3'].forEach(function(p){[[15,30],[10,55],[6.5,78],[3.5,100]].forEach(function(w){s+='<use href="#'+p+'" stroke="#1a0f08" stroke-width="'+w[0]+'" stroke-dasharray="'+w[1]+' 200"/>'});s+='<use href="#'+p+'" stroke="#c9ad78" stroke-width="2.2" stroke-dasharray="0 5" stroke-dashoffset="-2" style="opacity:.75;clip-path:inset(0)"/>'});
+ return s+'</g></svg>'}
+function vine(x,y,flip){var s='<svg viewBox="0 0 60 260" style="position:absolute;width:44px;height:230px;left:'+x+';top:'+y+';transform:scaleX('+(flip?-1:1)+')" aria-hidden="true"><g fill="none" stroke-linecap="round">';
+ [[9,30],[6,60],[3.5,85],[2,100]].forEach(function(w){s+='<use href="#vp" stroke="#1a0f08" stroke-width="'+w[0]+'" stroke-dasharray="'+w[1]+' 300"/>'});return s+'</g></svg>'}
+var vp=document.querySelector('#vine path');vp.id='vp';
+document.getElementById('corners').innerHTML=
+ tendril('-4px','-4px',1,1,165)+tendril('calc(100% - 161px)','-4px',-1,1,165)+
+ tendril('-4px','calc(100% - 161px)',1,-1,165)+tendril('calc(100% - 161px)','calc(100% - 161px)',-1,-1,165)+
+ vine('-4px','34%',false)+vine('calc(100% - 40px)','34%',true)+vine('-4px','66%',false)+vine('calc(100% - 40px)','66%',true);
+
+var orig=sheet.innerHTML;
 function clean(){var c=sheet.cloneNode(true);c.querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});return c.innerHTML}
 function save(){try{localStorage.setItem(KEY,clean())}catch(e){alert('Não deu para salvar no navegador (imagens grandes demais?). Use "Baixar ficha (.json)".')}}
-function mark(){sheet.querySelectorAll(EDIT).forEach(function(e){if(editing)e.setAttribute('contenteditable','true');else e.removeAttribute('contenteditable')})}
+function mark(){sheet.querySelectorAll(EDIT).forEach(function(e){if(e.closest('.frame'))return;if(e.querySelector('.v'))return;if(editing)e.setAttribute('contenteditable','true');else e.removeAttribute('contenteditable')})}
 function setEdit(on){editing=on;document.body.classList.toggle('editing',on);document.getElementById('bEdit').textContent=on?'Concluir edição':'Editar ficha';mark()}
 try{var s=localStorage.getItem(KEY);if(s)sheet.innerHTML=s}catch(e){}
 document.getElementById('bEdit').onclick=function(){setEdit(!editing)};
 document.getElementById('bPrint').onclick=function(){window.print()};
 document.getElementById('bReset').onclick=function(){if(confirm('Apagar suas edições e voltar à ficha original?')){try{localStorage.removeItem(KEY)}catch(e){}sheet.innerHTML=orig;mark()}};
-document.getElementById('bSave').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,html:clean()})],{type:'application/json'}));a.download='baylor-ficha.json';a.click()};
+document.getElementById('bSave').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:2,html:clean()})],{type:'application/json'}));a.download='baylor-ficha.json';a.click()};
 document.getElementById('bLoad').onclick=function(){var i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=function(){var r=new FileReader();r.onload=function(){try{sheet.innerHTML=JSON.parse(r.result).html;mark();save()}catch(e){alert('Arquivo inválido.')}};r.readAsText(i.files[0])};i.click()};
 sheet.addEventListener('input',save);
 sheet.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches&&e.target.matches(SINGLE))e.preventDefault()});
 sheet.addEventListener('paste',function(e){if(!editing)return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
-sheet.addEventListener('focusout',function(e){var t=e.target;if(t.matches&&t.matches('.cd')&&t.closest('#feat')&&!t.textContent.trim()){t.remove();save()}});
+sheet.addEventListener('focusout',function(e){var t=e.target;if(t.matches&&t.matches('li')&&t.closest('[data-list]')&&!t.textContent.trim()){t.remove();save()}});
 sheet.addEventListener('click',function(e){
 var b=e.target.closest('[data-add]');
-if(b&&editing){var d=document.createElement('div');d.className='cd';d.style.marginTop='4px';d.innerHTML='<b>Nova:</b> descreva aqui.';b.parentNode.insertBefore(d,b);mark();d.focus();save();return}
+if(b&&editing){var ul=b.parentNode.querySelector('[data-list]'),li=document.createElement('li');
+ if(b.dataset.add==='feat'){li.className='cd';li.innerHTML='<b>Nova:</b> descreva aqui.'}else{li.className='v';li.textContent='Novo item'}
+ ul.appendChild(li);mark();li.focus();save();return}
+var d=e.target.closest('.dot');if(d&&editing){d.classList.toggle('on');save();return}
 var p=e.target.closest('.ph');if(!p||!editing)return;
 var i=document.createElement('input');i.type='file';i.accept='image/*';
 i.onchange=function(){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);p.querySelector('img').src=c.toDataURL('image/jpeg',.85);save()};im.src=r.result};r.readAsDataURL(f)};
 i.click()});
 function fit(){var k=Math.min(1,(innerWidth-24)/1000);stage.style.transform='scale('+k+')';wrap.style.width=1000*k+'px';wrap.style.height=stage.offsetHeight*k+'px'}
 addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(stage);fit();
-var cv=document.getElementById('bg'),cx=cv.getContext('2d'),lw=0;
-function sky(){if(innerWidth===lw&&cv.height===innerHeight)return;lw=innerWidth;var w=cv.width=innerWidth,h=cv.height=innerHeight;cx.fillStyle='#000';cx.fillRect(0,0,w,h);var n=Math.min(500,Math.round(w*h/4500));
-for(var i=0;i<n;i++){var big=Math.random()<.08,r=big?Math.random()*5+3:Math.random()*1.4+.4;cx.beginPath();cx.arc(Math.random()*w,Math.random()*h,r,0,7);cx.fillStyle='rgba(255,255,255,'+(big?.1+Math.random()*.15:.3+Math.random()*.6)+')';cx.shadowColor='#fff';cx.shadowBlur=big?r*5:Math.random()*6;cx.fill()}}
-sky();addEventListener('resize',sky);
 })();
 </script>
 </body>
